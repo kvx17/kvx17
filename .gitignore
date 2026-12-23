@@ -1,0 +1,12 @@
+# editor / AI tool folders
+.claude/
+.cursor/
+.vscode/
+
+# python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
