@@ -45,7 +45,7 @@
 </pre>
 
 <p align="center">
-  <a href="https://github.com/kvx17/kvxputer/tree/main/kvxputerzero"><img height="170" src="https://raw.githubusercontent.com/kvx17/kvxputer/main/kvxputerzero/docs/screenshots/kvxputerzero.jpeg" alt="kvxputerzero boot screen on a Cardputer Zero" /></a>
+  <a href="https://github.com/kvx17/kvxputer/tree/main/kvxputerzero"><img width="600" src="https://raw.githubusercontent.com/kvx17/kvxputer/main/kvxputerzero/docs/screenshots/kvxputerzero.jpeg" alt="kvxputerzero boot screen on a Cardputer Zero" /></a>
 </p>
 
 <img src="assets/prompt-projects.svg" alt="[root@arch ~]# ls -l ~/projects" />

@@ -109,17 +109,18 @@ def header():
 
 def prompt(cmd):
     cw, y = 9.0, 22
-    parts, x = [], 12
-    for s, c in (("[", GREEN), ("root", PURPLE), ("@arch ~]# ", GREEN), (cmd, "#ffffff")):
+    parts, x = [], 0
+    for s, c, k in (("[", GREEN, "g"), ("root", PURPLE, "p"), ("@arch ~]# ", GREEN, "g"), (cmd, "#ffffff", "w")):
         # trailing space is skipped by some renderers when fitting, so measure without it
-        parts.append(text(x, y, s.rstrip(), c, 15, len(s.rstrip()) * cw, 'font-weight="bold"'))
+        parts.append(text(x, y, s.rstrip(), c, 15, len(s.rstrip()) * cw, f'class="{k}" font-weight="bold"'))
         x += len(s) * cw
     w = round(x + 24)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 34" width="{w}" height="34" '
             f'font-family="{FONT}" role="img" aria-label="{escape(cmd)}"><style>.c{{animation:b 1.1s steps(1) infinite}}'
-            f'@keyframes b{{50%{{opacity:0}}}}@media (prefers-reduced-motion:reduce){{.c{{animation:none}}}}</style>'
-            f'<rect width="{w}" height="34" rx="5" fill="{BG}"/>{"".join(parts)}'
-            f'<rect class="c" x="{x + 4:.0f}" y="9" width="8" height="16" fill="{GREEN}"/></svg>\n')
+            f'@keyframes b{{50%{{opacity:0}}}}@media (prefers-reduced-motion:reduce){{.c{{animation:none}}}}'
+            # transparent background, so light theme needs darker text
+            f'@media (prefers-color-scheme:light){{.g{{fill:#2a7d0c}}.p{{fill:#7a2fd0}}.w{{fill:#1f2328}}}}</style>'
+            f'{"".join(parts)}<rect class="c g" x="{x + 4:.0f}" y="9" width="8" height="16" fill="{GREEN}"/></svg>\n')
 
 
 (OUT / "header.svg").write_text(header())
